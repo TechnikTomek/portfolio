@@ -598,7 +598,7 @@ const cmds={
   <span class="p">clear</span>     – wyczyść ekran`,
   about:()=>'Tomasz Dobosz, czyli Technik Tomek. Tworzę aplikacje webowe, programy na Maca i Windowsa oraz pluginy do Minecrafta.',
   skills:()=>[...$$('.skill h3')].map(h=>`<span class="ok">✔</span> ${h.textContent}`).join('\n'),
-  projects:()=>[...$$('.feat h3,.card h3')].map((h,i)=>`  ${i+1}. ${h.textContent}`).join('\n')+'\n→ wpisz <span class="p">open sprynt</span>, <span class="p">open d3vek</span> albo <span class="p">open maskator</span>',
+  projects:()=>[...$$('.feat:not(.demo) h3,.card h3')].map((h,i)=>`  ${i+1}. ${h.textContent}`).join('\n')+'\n→ wpisz <span class="p">open sprynt</span>, <span class="p">open d3vek</span> albo <span class="p">open maskator</span>',
   contact:()=>`✉  ${EMAIL}\n→ albo przewiń na dół: <span class="p">goto contact</span>`,
   vibe:()=>{confetti();return '<span class="hl">✨ VIBE MODE: ON ✨</span>'},
   theme:()=>{const r=document.documentElement.style,h=Math.random()*360|0;r.setProperty('--a1',`hsl(${h},90%,62%)`);r.setProperty('--a2',`hsl(${(h+150)%360},95%,55%)`);r.setProperty('--a3',`hsl(${(h+300)%360},95%,60%)`);return '<span class="ok">Nowa paleta załadowana 🎨</span>'},
