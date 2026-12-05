@@ -265,6 +265,46 @@ dialog .x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:
 #mkOut mark{background:rgba(0,229,255,.16);color:var(--a2);border-radius:6px;padding:2px 6px}
 .mk-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.mk-h .more{margin:0}
 @media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+/* nowe funkcje */
+.filters input{flex:1;min-width:200px;background:none;border:1px solid var(--line);color:var(--fg);padding:9px 18px;border-radius:100px;font:inherit;cursor:text}
+.filters input:focus{outline:none;border-color:var(--a2)}
+.filters .rnd{margin-left:auto}
+.p-empty{color:var(--muted);margin-top:-10px}
+.gh-stats{margin:-10px 0 34px}
+.gh-nums{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.gh-nums div{border:1px solid var(--line);border-radius:16px;padding:14px 22px;display:flex;flex-direction:column}
+.gh-nums b{font-size:1.9rem;color:var(--a2);line-height:1.1}.gh-nums span{color:var(--muted);font-size:.85rem}
+.gh-bar{display:flex;height:12px;border-radius:12px;overflow:hidden;gap:3px}
+.gh-leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem}
+.gh-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.gh-leg em{font-style:normal;color:var(--muted)}
+.tools{position:fixed;right:18px;bottom:18px;z-index:950;display:flex;flex-direction:column;gap:10px}
+.tools button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(10px);color:var(--fg);font:600 .85rem 'JetBrains Mono',monospace;cursor:inherit;transition:border-color .3s,transform .3s,opacity .3s}
+.tools button:hover{border-color:var(--a1);transform:translateY(-2px)}
+#tTop{opacity:0;pointer-events:none}#tTop.show{opacity:1;pointer-events:auto}
+@media(max-width:640px){.tools{right:12px;bottom:12px}.tools button{width:42px;height:42px}#tPal{display:none}}
+#pal{margin:12vh auto auto;width:min(620px,calc(100vw - 24px));max-height:none;padding:0;overflow:hidden}
+#palIn{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;font-size:1.1rem;padding:20px 22px;outline:none}
+#palList{list-style:none;max-height:min(52vh,420px);overflow:auto;padding:8px}
+#palList li{padding:11px 14px;border-radius:10px;cursor:pointer;display:flex;gap:14px;align-items:baseline}
+#palList li em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);width:64px;flex:none}
+#palList li[aria-selected=true]{background:rgba(180,76,255,.22)}
+#palList .none{color:var(--muted);cursor:default}
+.pal-foot{display:flex;gap:16px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.pal-foot kbd,footer kbd{font-family:'JetBrains Mono',monospace;border:1px solid var(--line);padding:1px 6px;border-radius:5px;margin-right:3px}
+/* jasny motyw */
+html[data-theme=light]{color-scheme:light;--bg:#f6f4fb;--bg2:#ffffff;--fg:#1b1530;--muted:#5b5674;--a2:#0087a8;--a1:#9a2cf0;--a3:#e0246a;--line:rgba(27,21,48,.13)}
+[data-theme=light] .blob{opacity:.16}
+[data-theme=light] nav{background:rgba(255,255,255,.75)}
+[data-theme=light] .card-in,[data-theme=light] .feat{background:#fff;box-shadow:0 10px 30px rgba(40,20,90,.06)}
+[data-theme=light] .mk textarea,[data-theme=light] #mkOut{background:#fff}
+[data-theme=light] .avatar-inner{background:#fff}
+[data-theme=light] nav a:hover,[data-theme=light] nav a.active,[data-theme=light] .filters button.on,[data-theme=light] .filters button:hover,[data-theme=light] .tabs button[aria-pressed=true],[data-theme=light] .more:hover{color:var(--fg)}
+[data-theme=light] .socials a[aria-label=GitHub] img,[data-theme=light] #copyMail img,[data-theme=light] .big-mail .ic,[data-theme=light] .ic.dk{filter:invert(1)}
+[data-theme=light] .btn.fill,[data-theme=light] .btn:hover{color:#fff}
+[data-theme=light] .ic.lt{box-shadow:0 0 0 1px var(--line)}
+[data-theme=light] dialog::backdrop{background:rgba(30,20,60,.45)}
+[data-theme=light] .term{box-shadow:0 30px 80px rgba(120,60,200,.18)}
+[data-theme=light] #termOut,[data-theme=light] .term-in,[data-theme=light] .term-in input{color:#f1eefc}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}body{cursor:auto}</style></noscript>
 </head>
@@ -276,13 +316,13 @@ dialog .x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
 <nav>
-  <a href="#hero" class="active">Start</a><a href="#about">O mnie</a><a href="#skills">Skille</a><a href="#projects">Projekty</a><a href="#exp">Droga</a><a href="#terminal">Terminal</a><a href="#contact">Kontakt</a>
+  <a href="#hero" class="active">Start</a><a href="#about">O mnie</a><a href="#skills">Skille</a><a href="#projects">Projekty</a><a href="#exp">Droga</a><a href="#live">GitHub</a><a href="#terminal">Terminal</a><a href="#contact">Kontakt</a>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-grid"><div>
-  <div class="hello">// cześć, jestem <span class="wave">👋</span></div>
+  <div class="hello">// <span id="greet">cześć</span>, jestem <span class="wave">👋</span></div>
   <h1 class="name" id="name" data-text="Tomasz Dobosz" aria-label="Tomasz Dobosz">Tomasz Dobosz</h1>
   <div class="role"><span class="grad" id="typed"></span><span class="caret"></span></div>
   <div class="hero-cta">
@@ -354,7 +394,10 @@ dialog .x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:
   </article>
   <div class="filters reveal" style="margin-top:50px">
     <button class="on" data-f="all">Wszystkie</button><button data-f="web">Web</button><button data-f="desktop">Na komputer</button><button data-f="game">Minecraft</button>
+    <input id="pSearch" type="search" placeholder="Szukaj projektu, np. Python" aria-label="Szukaj projektu" autocomplete="off">
+    <button type="button" id="pRandom" class="rnd">🎲 Losuj</button>
   </div>
+  <p class="p-empty" id="pEmpty" hidden>Nic nie pasuje. Spróbuj innego słowa.</p>
   <div class="projects">
     <div class="card reveal" data-cat="desktop"><div class="card-in"><div class="glare"></div><div class="cover "><img src="img/c702c8296b.webp" alt="" loading="lazy"></div><h3>AppDesigner</h3><p>Tworzenie aplikacji na komputer bez kodowania. Układasz ekran z klocków, łączysz logikę kabelkami i eksportujesz program.</p><div class="stack"><span>macOS</span><span>No-code</span></div><a class="go" href="https://techniktomek.github.io/appdesigner-strona/" target="_blank" rel="noopener">Otwórz stronę</a><button class="more" type="button">Szczegóły</button></div></div>
     <div class="card reveal" data-cat="web"><div class="card-in"><div class="glare"></div><div class="cover "><img src="img/0546e14096.webp" alt="" loading="lazy"></div><h3>Biblioteka SP6</h3><p>Strona biblioteki szkolnej w Otwocku z katalogiem książek, rezerwacjami i panelem bibliotekarza. Wersja demonstracyjna.</p><div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="go" href="https://techniktomek.github.io/biblioteka-sp6/" target="_blank" rel="noopener">Otwórz stronę</a><button class="more" type="button">Szczegóły</button></div></div>
@@ -395,6 +438,7 @@ dialog .x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:
   <div class="tag reveal">05 / NA ŻYWO</div>
   <h2 class="reveal">Ostatnio na <span class="grad">GitHubie</span>.</h2>
   <p class="live-sub reveal">Repozytoria, w których ostatnio coś się zmieniło. Lista pobiera się prosto z GitHuba.</p>
+  <div class="gh-stats reveal" id="ghStats" hidden></div>
   <div class="repos" id="repos" aria-live="polite"><p class="live-sub">Wczytuję…</p></div>
   <a class="btn reveal" style="margin-top:30px" href="https://github.com/TechnikTomek?tab=repositories" target="_blank" rel="noopener">Wszystkie repozytoria</a>
 </section>
@@ -415,6 +459,7 @@ dialog .x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:
   <h2 class="reveal" style="margin-bottom:0">Zbudujmy coś <span class="grad">razem</span>.</h2>
   <a href="mailto:kontakt.techniktomek@gmail.com" class="big-mail reveal" id="bigMail">Napisz&nbsp;do&nbsp;mnie</a>
   <div class="socials reveal">
+    <a class="social magnetic" href="#" id="vcard" title="Zapisz kontakt w telefonie"><span aria-hidden="true" style="font-size:1.3rem">📇</span>Wizytówka</a>
     <a class="social magnetic" href="https://github.com/TechnikTomek" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><img class="ic" width="24" height="24" alt="" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTggMEMzLjU4IDAgMCAzLjU4IDAgOEMwIDExLjU0IDIuMjkgMTQuNTMgNS40NyAxNS41OUM1Ljg3IDE1LjY2IDYuMDIgMTUuNDIgNi4wMiAxNS4yMUM2LjAyIDE1LjAyIDYuMDEgMTQuMzkgNi4wMSAxMy43MkM0IDE0LjA5IDMuNDggMTMuMjMgMy4zMiAxMi43OEMzLjIzIDEyLjU1IDIuODQgMTEuODQgMi41IDExLjY1QzIuMjIgMTEuNSAxLjgyIDExLjEzIDIuNDkgMTEuMTJDMy4xMiAxMS4xMSAzLjU3IDExLjcgMy43MiAxMS45NEM0LjQ0IDEzLjE1IDUuNTkgMTIuODEgNi4wNSAxMi42QzYuMTIgMTIuMDggNi4zMyAxMS43MyA2LjU2IDExLjUzQzQuNzggMTEuMzMgMi45MiAxMC42NCAyLjkyIDcuNThDMi45MiA2LjcxIDMuMjMgNS45OSAzLjc0IDUuNDNDMy42NiA1LjIzIDMuMzggNC40MSAzLjgyIDMuMzFDMy44MiAzLjMxIDQuNDkgMy4xIDYuMDIgNC4xM0M2LjY2IDMuOTUgNy4zNCAzLjg2IDguMDIgMy44NkM4LjcgMy44NiA5LjM4IDMuOTUgMTAuMDIgNC4xM0MxMS41NSAzLjA5IDEyLjIyIDMuMzEgMTIuMjIgMy4zMUMxMi42NiA0LjQxIDEyLjM4IDUuMjMgMTIuMyA1LjQzQzEyLjgxIDUuOTkgMTMuMTIgNi43IDEzLjEyIDcuNThDMTMuMTIgMTAuNjUgMTEuMjUgMTEuMzMgOS40NyAxMS41M0M5Ljc2IDExLjc4IDEwLjAxIDEyLjI2IDEwLjAxIDEzLjAxQzEwLjAxIDE0LjA4IDEwIDE0Ljk0IDEwIDE1LjIxQzEwIDE1LjQyIDEwLjE1IDE1LjY3IDEwLjU1IDE1LjU5QzEzLjcxIDE0LjUzIDE2IDExLjUzIDE2IDhDMTYgMy41OCAxMi40MiAwIDggMFoiIHRyYW5zZm9ybT0ic2NhbGUoNjQpIiBmaWxsPSIjZmZmZiIvPgo8L3N2Zz4K">GitHub</a>
     <a class="social magnetic" href="https://www.youtube.com/@TechnikTomek" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><img class="ic" width="26" height="26" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDE4MCI+PHBhdGggZmlsbD0icmVkIiBkPSJNMjUwLjM0NiAyOC4wNzVBMzIuMTggMzIuMTggMCAwIDAgMjI3LjY5IDUuNDE4QzIwNy44MjQgMCAxMjcuODcgMCAxMjcuODcgMFM0Ny45MTIuMTY0IDI4LjA0NiA1LjU4MkEzMi4xOCAzMi4xOCAwIDAgMCA1LjM5IDI4LjI0Yy02LjAwOSAzNS4yOTgtOC4zNCA4OS4wODQuMTY1IDEyMi45N2EzMi4xOCAzMi4xOCAwIDAgMCAyMi42NTYgMjIuNjU3YzE5Ljg2NiA1LjQxOCA5OS44MjIgNS40MTggOTkuODIyIDUuNDE4czc5Ljk1NSAwIDk5LjgyLTUuNDE4YTMyLjE4IDMyLjE4IDAgMCAwIDIyLjY1Ny0yMi42NTdjNi4zMzgtMzUuMzQ4IDguMjkxLTg5LjEtLjE2NC0xMjMuMTM0WiIvPjxwYXRoIGZpbGw9IiNGRkYiIGQ9Im0xMDIuNDIxIDEyOC4wNiA2Ni4zMjgtMzguNDE4LTY2LjMyOC0zOC40MTh6Ii8+PC9zdmc+">YouTube</a>
     <a class="social magnetic" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kontakt.techniktomek@gmail.com" target="_blank" rel="noopener"><img class="ic" width="24" height="24" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgNDkuNCA1MTIgMzk5LjQyIj4KICA8ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgPGcgZmlsbC1ydWxlPSJub256ZXJvIj4KICAgICAgPHBhdGggZmlsbD0iIzQyODVmNCIgZD0iTTM0LjkxIDQ0OC44MThoODEuNDU0VjI1MUwwIDE2My43MjdWNDEzLjkxYzAgMTkuMjg3IDE1LjYyMiAzNC45MSAzNC45MSAzNC45MXoiLz4KICAgICAgPHBhdGggZmlsbD0iIzM0YTg1MyIgZD0iTTM5NS42MzYgNDQ4LjgxOGg4MS40NTVjMTkuMjg3IDAgMzQuOTA5LTE1LjYyMiAzNC45MDktMzQuOTA5VjE2My43MjdMMzk1LjYzNiAyNTF6Ii8+CiAgICAgIDxwYXRoIGZpbGw9IiNmYmJjMDQiIGQ9Ik0zOTUuNjM2IDk5LjcyN1YyNTFMNTEyIDE2My43Mjd2LTQ2LjU0NWMwLTQzLjE0Mi00OS4yNS02Ny43ODItODMuNzgyLTQxLjg5MXoiLz4KICAgIDwvZz4KICAgIDxwYXRoIGZpbGw9IiNlYTQzMzUiIGQ9Ik0xMTYuMzY0IDI1MVY5OS43MjdMMjU2IDIwNC40NTUgMzk1LjYzNiA5OS43MjdWMjUxTDI1NiAzNTUuNzI3eiIvPgogICAgPHBhdGggZmlsbD0iI2M1MjIxZiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNMCAxMTcuMTgydjQ2LjU0NUwxMTYuMzY0IDI1MVY5OS43MjdMODMuNzgyIDc1LjI5MUM0OS4yNSA0OS40IDAgNzQuMDQgMCAxMTcuMTh6Ii8+CiAgPC9nPgo8L3N2Zz4K">Gmail</a>
@@ -422,8 +467,14 @@ dialog .x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Tomasz Dobosz · zrobione z ❤️ i dużą ilością vibe'u · spróbuj <kbd>↑↑↓↓←→←→BA</kbd></footer>
+<footer>© <span id="yr"></span> Tomasz Dobosz · zrobione z ❤️ i dużą ilością vibe'u · spróbuj <kbd>↑↑↓↓←→←→BA</kbd> albo <kbd>/</kbd></footer>
 <dialog id="dlg" aria-labelledby="dlgT"><button class="x" type="button" aria-label="Zamknij">✕</button><div id="dlgCover"></div><div class="dlg-in"><h3 id="dlgT"></h3><p id="dlgP"></p><ul id="dlgL"></ul><div class="stack" id="dlgS"></div><div id="dlgN"></div></div></dialog>
+<div class="tools" aria-label="Narzędzia">
+  <button type="button" id="tPal" title="Szybkie akcje (Ctrl+K)" aria-label="Szybkie akcje"><span aria-hidden="true">⌘K</span></button>
+  <button type="button" id="tTheme" title="Zmień motyw" aria-label="Włącz jasny motyw"><span aria-hidden="true">☀</span></button>
+  <button type="button" id="tTop" title="Do góry" aria-label="Wróć na górę"><span aria-hidden="true">↑</span></button>
+</div>
+<dialog id="pal" aria-label="Szybkie akcje"><input id="palIn" type="text" placeholder="Wpisz, np. Sprynt, kontakt, motyw…" autocomplete="off" aria-label="Szukaj akcji" role="combobox" aria-controls="palList" aria-expanded="true"><ul id="palList" role="listbox"></ul><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> wybór</span><span><kbd>Enter</kbd> otwórz</span><span><kbd>Esc</kbd> zamknij</span><span><kbd>/</kbd> lub <kbd>Ctrl K</kbd> otwiera</span></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -431,6 +482,9 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const EMAIL='kontakt.techniktomek@gmail.com';
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#yr').textContent=new Date().getFullYear();
+
+/* POWITANIE */
+{const h=new Date().getHours();$('#greet').textContent=h<5?'dobranoc':h<12?'dzień dobry':h<18?'cześć':'dobry wieczór'}
 
 /* HERO NAME split */
 function startHero(){
@@ -518,11 +572,17 @@ $$('.card').forEach(c=>{const inn=c.querySelector('.card-in');
 /* AVATAR tilt */
 const av=$('#avatar');addEventListener('mousemove',e=>{const r=av.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;av.style.transform=`rotateY(${x*30}deg) rotateX(${-y*30}deg)`});
 
-/* FILTERS */
-$$('.filters button').forEach(b=>b.addEventListener('click',()=>{
-  $$('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;
-  $$('.card').forEach(c=>{const show=f==='all'||c.dataset.cat===f;c.classList.toggle('hide',!show);if(show)c.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})});
-}));
+/* FILTERS + SZUKAJKA */
+let pCat='all';
+function applyFilter(){
+  const q=($('#pSearch').value||'').trim().toLowerCase();let shown=0;
+  $$('.card').forEach(c=>{const ok=(pCat==='all'||c.dataset.cat===pCat)&&(!q||c.textContent.toLowerCase().includes(q));const was=!c.classList.contains('hide');c.classList.toggle('hide',!ok);if(ok){shown++;if(!was)c.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})}});
+  $('#pEmpty').hidden=shown>0;
+}
+$$('.filters button[data-f]').forEach(b=>b.addEventListener('click',()=>{$$('.filters button[data-f]').forEach(x=>x.classList.toggle('on',x===b));pCat=b.dataset.f;applyFilter()}));
+$('#pSearch').addEventListener('input',applyFilter);
+function randomProject(){const cs=[...$$('.card:not(.hide)')];const c=cs[Math.random()*cs.length|0]||$('.card');c.scrollIntoView({block:'center',behavior:CALM?'auto':'smooth'});setTimeout(()=>c.querySelector('.more').click(),CALM?0:500)}
+$('#pRandom').addEventListener('click',randomProject);
 
 /* MAGNETIC */
 $$('.magnetic').forEach(m=>{m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.35}px,${(e.clientY-r.top-r.height/2)*.35}px)`});m.addEventListener('mouseleave',()=>{m.style.transition='transform .5s cubic-bezier(.2,.9,.3,1.5)';m.style.transform='';setTimeout(()=>m.style.transition='',500)})});
@@ -586,13 +646,84 @@ d3.addEventListener('click',()=>{wake();say.textContent=LINES[dl++%LINES.length]
 wake();
 
 /* GITHUB NA ŻYWO */
+const LCOL={HTML:'#ff3d81',JavaScript:'#febc2e',TypeScript:'#3b82f6',Python:'#00e5ff',Swift:'#ff8a3d',Java:'#b44cff','C#':'#28c840',Shell:'#9a94b8'};
+function ghStats(all){
+  const box=$('#ghStats'),c={};all.forEach(x=>{if(x.language)c[x.language]=(c[x.language]||0)+1});
+  const tot=Object.values(c).reduce((a,b)=>a+b,0);if(!tot)return;
+  const langs=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  const last=all.reduce((a,x)=>x.pushed_at>a?x.pushed_at:a,'');
+  box.innerHTML=`<div class="gh-nums"><div><b>${all.length}</b><span>publicznych repozytoriów</span></div><div><b>${langs.length}</b><span>języków</span></div><div><b>${new Date(last).toLocaleDateString('pl-PL',{day:'numeric',month:'short'})}</b><span>ostatni push</span></div></div>
+  <div class="gh-bar" role="img" aria-label="Języki: ${langs.map(([l,n])=>l+' '+n).join(', ')}">${langs.map(([l,n])=>`<i style="flex:${n};background:${LCOL[l]||'#777'}"></i>`).join('')}</div>
+  <div class="gh-leg">${langs.map(([l,n])=>`<span><i style="background:${LCOL[l]||'#777'}"></i>${l} <em>${Math.round(n/tot*100)}%</em></span>`).join('')}</div>`;
+  box.hidden=false;
+}
+const HIDE=['portfolio','specer'];
 (async()=>{const box=$('#repos'),e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ago=d=>{const n=Math.round((Date.now()-new Date(d))/864e5);return n<1?'dzisiaj':n===1?'wczoraj':n<30?`${n} dni temu`:new Date(d).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})};
-  try{const r=await fetch('https://api.github.com/users/TechnikTomek/repos?sort=pushed&per_page=12');if(!r.ok)throw 0;
-    const list=(await r.json()).filter(x=>!x.fork&&x.name!=='portfolio').slice(0,6);if(!list.length)throw 0;
+  try{const r=await fetch('https://api.github.com/users/TechnikTomek/repos?sort=pushed&per_page=100');if(!r.ok)throw 0;
+    const all=(await r.json()).filter(x=>!x.fork&&!HIDE.includes(x.name));ghStats(all);const list=all.filter(x=>!x.fork&&!HIDE.includes(x.name)).slice(0,6);if(!list.length)throw 0;
     box.innerHTML=list.map(x=>`<a class="repo" href="${e(x.homepage||x.html_url)}" target="_blank" rel="noopener"><b>${e(x.name)}</b><span>${e(x.description||'')}</span><small>${x.language?e(x.language)+' · ':''}zmiana ${ago(x.pushed_at)}</small></a>`).join('');
   }catch{box.innerHTML='<p class="live-sub">Nie udało się wczytać listy. Zajrzyj prosto na GitHuba.</p>'}
 })();
+
+/* WIZYTÓWKA */
+function vcard(){
+  const v=['BEGIN:VCARD','VERSION:3.0','N:Dobosz;Tomasz;;;','FN:Tomasz Dobosz','NICKNAME:Technik Tomek','TITLE:Twórca aplikacji',`EMAIL;TYPE=INTERNET:${EMAIL}`,'URL:https://techniktomek.github.io/portfolio/','X-SOCIALPROFILE;TYPE=github:https://github.com/TechnikTomek','X-SOCIALPROFILE;TYPE=youtube:https://www.youtube.com/@TechnikTomek','END:VCARD'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Tomasz-Dobosz.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('📇 Pobrano wizytówkę');
+}
+$('#vcard').addEventListener('click',e=>{e.preventDefault();vcard()});
+
+/* MOTYW */
+document.querySelectorAll('.chip').forEach(c=>{if(/GitHub/.test(c.textContent))c.querySelector('img')?.classList.add('dk')});
+function setTheme(t,save){document.documentElement.dataset.theme=t;$('#tTheme span').textContent=t==='light'?'☾':'☀';$('#tTheme').setAttribute('aria-label',t==='light'?'Włącz ciemny motyw':'Włącz jasny motyw');$('meta[name=theme-color]').content=t==='light'?'#f6f4fb':'#07060d';if(save)try{localStorage.setItem('pf-theme',t)}catch{}}
+try{setTheme(localStorage.getItem('pf-theme')||'dark')}catch{setTheme('dark')}
+const toggleTheme=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light',true);
+$('#tTheme').addEventListener('click',toggleTheme);
+const tTop=$('#tTop');tTop.addEventListener('click',()=>scrollTo({top:0,behavior:CALM?'auto':'smooth'}));
+addEventListener('scroll',()=>tTop.classList.toggle('show',scrollY>innerHeight),{passive:true});
+
+/* PALETA KOMEND */
+const pal=$('#pal'),palIn=$('#palIn'),palList=$('#palList');let palSel=0,palItems=[];
+const go=id=>()=>document.getElementById(id).scrollIntoView({behavior:CALM?'auto':'smooth'});
+const ext=u=>()=>window.open(u,'_blank','noopener');
+function palActions(){return[
+  ...[['hero','Start'],['about','O mnie'],['skills','Umiejętności'],['projects','Projekty'],['demo','Demo Maskatora'],['exp','Moja ścieżka'],['live','Ostatnio na GitHubie'],['terminal','Terminal'],['contact','Kontakt']].map(([id,t])=>({g:'Przejdź',t,f:go(id)})),
+  ...[...$$('.card')].map(c=>({g:'Projekt',t:c.querySelector('h3').textContent,f:()=>{$$('.filters button[data-f]')[0].click();$('#pSearch').value='';applyFilter();c.scrollIntoView({block:'center'});c.querySelector('.more').click()}})),
+  {g:'Otwórz',t:'Sprynt',f:ext('https://techniktomek.github.io/sprynt/')},
+  {g:'Otwórz',t:'D3vek',f:ext('https://techniktomek.github.io/D3vek/')},
+  {g:'Otwórz',t:'Strona Maskatora',f:ext('https://techniktomek.github.io/maskator-strona/')},
+  {g:'Otwórz',t:'GitHub',f:ext('https://github.com/TechnikTomek')},
+  {g:'Otwórz',t:'YouTube',f:ext('https://www.youtube.com/@TechnikTomek')},
+  {g:'Akcja',t:document.documentElement.dataset.theme==='light'?'Ciemny motyw':'Jasny motyw',f:toggleTheme},
+  {g:'Akcja',t:'Losowy projekt',f:randomProject},
+  {g:'Akcja',t:'Kopiuj e-mail',f:()=>{navigator.clipboard?.writeText(EMAIL);toast('📋 Skopiowano e-mail!')}},
+  {g:'Akcja',t:'Pobierz wizytówkę',f:vcard},
+  {g:'Akcja',t:'Udostępnij portfolio',f:share},
+  {g:'Akcja',t:'Konfetti',f:confetti},
+]}
+function palRender(){
+  const q=palIn.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+  palItems=palActions().filter(a=>!q||norm(a.t+' '+a.g).includes(q));palSel=Math.min(palSel,Math.max(0,palItems.length-1));
+  palList.innerHTML=palItems.length?palItems.map((a,i)=>`<li role="option" id="po${i}" aria-selected="${i===palSel}" data-i="${i}"><em>${a.g}</em>${a.t}</li>`).join(''):'<li class="none">Brak wyników</li>';
+  palIn.setAttribute('aria-activedescendant',palItems.length?'po'+palSel:'');
+  palList.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'});
+}
+function palRun(i){const a=palItems[i];if(!a)return;pal.close();a.f()}
+function openPal(){if(pal.open)return;if(dlg.open)dlg.close();palIn.value='';palSel=0;palRender();pal.showModal();palIn.focus()}
+palIn.addEventListener('input',()=>{palSel=0;palRender()});
+palIn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();palSel=(palSel+1)%Math.max(1,palItems.length);palRender()}else if(e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();palSel=(palSel-1+palItems.length)%Math.max(1,palItems.length);palRender()}else if(e.key==='Enter'){e.preventDefault();palRun(palSel)}});
+palList.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li)palRun(+li.dataset.i)});
+pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+$('#tPal').addEventListener('click',openPal);
+addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.open?pal.close():openPal();return}
+  if(e.key==='/'&&!e.target.closest('input,textarea,[contenteditable]')){e.preventDefault();openPal()}
+});
+
+/* UDOSTĘPNIJ */
+async function share(){const d={title:'Tomasz Dobosz, portfolio',url:'https://techniktomek.github.io/portfolio/'};
+  if(navigator.share){try{await navigator.share(d)}catch{}}else{navigator.clipboard?.writeText(d.url);toast('🔗 Skopiowano link do portfolio')}}
 
 /* TOAST */
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2400)}
@@ -616,6 +747,9 @@ const cmds={
   <span class="p">maskator</span>  – wypróbuj ukrywanie danych
   <span class="p">contact</span>   – jak się skontaktować
   <span class="p">vibe</span>      – włącz tryb vibe 🎉
+  <span class="p">random</span>    – losowy projekt
+  <span class="p">light</span> / <span class="p">dark</span> – motyw strony
+  <span class="p">vcard</span>     – pobierz wizytówkę
   <span class="p">theme</span>     – zmień kolory
   <span class="p">goto</span> &lt;sekcja&gt; – przewiń (about/skills/projects/exp/contact)
   <span class="p">clear</span>     – wyczyść ekran`,
@@ -626,6 +760,11 @@ const cmds={
   vibe:()=>{confetti();return '<span class="hl">✨ VIBE MODE: ON ✨</span>'},
   theme:()=>{const r=document.documentElement.style,h=Math.random()*360|0;r.setProperty('--a1',`hsl(${h},90%,62%)`);r.setProperty('--a2',`hsl(${(h+150)%360},95%,55%)`);r.setProperty('--a3',`hsl(${(h+300)%360},95%,60%)`);return '<span class="ok">Nowa paleta załadowana 🎨</span>'},
   maskator:()=>{$('#demo').scrollIntoView({behavior:CALM?'auto':'smooth'});return '<span class="ok">→ demo Maskatora</span>'},
+  random:()=>{randomProject();return '<span class="ok">🎲 losuję projekt…</span>'},
+  light:()=>{setTheme('light',true);return '<span class="ok">☀ jasny motyw</span>'},
+  dark:()=>{setTheme('dark',true);return '<span class="ok">☾ ciemny motyw</span>'},
+  vcard:()=>{vcard();return '<span class="ok">📇 pobieram wizytówkę</span>'},
+  share:()=>{share();return '<span class="ok">🔗 udostępniam</span>'},
   'open sprynt':()=>{window.open('https://techniktomek.github.io/sprynt/','_blank','noopener');return '<span class="ok">→ otwieram Sprynt</span>'},
   'open maskator':()=>{window.open('https://techniktomek.github.io/maskator-strona/','_blank','noopener');return '<span class="ok">→ otwieram Maskatora</span>'},
   'open d3vek':()=>{window.open('https://techniktomek.github.io/D3vek/','_blank','noopener');return '<span class="ok">→ otwieram D3vka</span>'},
